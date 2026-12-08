@@ -62,7 +62,7 @@ short_label() {
   esac
 }
 
-# 单次 jq 提取上下文窗口，并按当前模型自动筛选对应配额桶（Gemini -> gemini-*，Claude/GPT -> 3p-*）
+# 单次 jq 提取上下文窗口，并按当前模型自动筛选对应配额桶（Gemini/Orchestrator -> gemini-*，Claude/GPT -> 3p-*）
 PARSED="$(printf '%s' "$PAYLOAD" | jq -r '
   (
     [
@@ -75,10 +75,10 @@ PARSED="$(printf '%s' "$PAYLOAD" | jq -r '
     ] | join("|")
   ),
   (
-    ((.model.id // .model.display_name // "") | ascii_downcase) as $m
+    (([.model.id, .model.display_name] | map(select(type == "string" and length > 0)) | join(" ")) | ascii_downcase) as $m
     | ((.quota // {}) | if type == "object" then to_entries else [] end) as $all
     | (
-        if ($m | contains("gemini")) then
+        if ($m | contains("gemini") or contains("orchestrator")) then
           ($all | map(select(.key | startswith("gemini"))))
         elif ($m != "") then
           ($all | map(select(.key | startswith("3p"))))
