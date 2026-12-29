@@ -17,8 +17,9 @@
   - `,` / `$`：重命名 Tab / Space
   - `s` / `w`：打开 `picker`；`(` / `)`：上 / 下一个 Space；`?`：`app.help`；`Esc`：取消
 
-## 2. 布局（`layouts/my-terminals.json`）
-- 基于自带 `terminals` 布局克隆，默认使用 `my-terminals`。
+## 2. 布局（`layouts/my-main.json` + `layouts/my-terminals.json`）
+- `my-main`：在自定义 `my-main` 布局中通过 `mods/pane-hc/` 在 Pane 标题栏展示当前终端的 `hc` 会话地址（如 `t2w`、`company-mac/t7y`）。
+- `my-terminals`：基于自带 `terminals` 布局克隆。
 - 焦点高亮与防抖约定：
   - `pane.border` 与 `pane.focus` 宽度保持一致（均为 `2px`），普通态为透明 `#00000000`，聚焦态为 `accent`（`#3b82f6`），避免切换焦点时内容区抖动。
   - `pane.veil: 0.3` 淡化非焦点 Pane。

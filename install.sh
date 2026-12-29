@@ -42,8 +42,10 @@ link_path "$DOTFILES_DIR/zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh" "$HOM
 link_path "$DOTFILES_DIR/herdr/settings.json" "$HOME/.config/herdr-app/settings.json"
 link_path "$DOTFILES_DIR/herdr/keys.json" "$HOME/.config/herdr-app/keys.json"
 link_path "$DOTFILES_DIR/herdr/AGENTS.local.md" "$HOME/.config/herdr-app/AGENTS.local.md"
+link_path "$DOTFILES_DIR/herdr/layouts/my-main.json" "$HOME/.config/herdr-app/layouts/my-main.json"
 link_path "$DOTFILES_DIR/herdr/layouts/my-terminals.json" "$HOME/.config/herdr-app/layouts/my-terminals.json"
 link_path "$DOTFILES_DIR/herdr/mods/tmux-prefix" "$HOME/.config/herdr-app/mods/tmux-prefix"
+link_path "$DOTFILES_DIR/herdr/mods/pane-hc" "$HOME/.config/herdr-app/mods/pane-hc"
 
 # Antigravity CLI (agy)
 link_path "$DOTFILES_DIR/agy/statusline.sh" "$HOME/.gemini/antigravity-cli/statusline.sh"

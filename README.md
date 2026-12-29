@@ -20,8 +20,12 @@ dotfiles/
 │   ├── settings.json
 │   ├── keys.json
 │   ├── AGENTS.local.md
-│   ├── layouts/my-terminals.json
-│   └── mods/tmux-prefix/
+│   ├── layouts/
+│   │   ├── my-main.json
+│   │   └── my-terminals.json
+│   └── mods/
+│       ├── pane-hc/
+│       └── tmux-prefix/
 └── agy/                # Antigravity CLI statusline -> ~/.gemini/antigravity-cli/statusline.sh
     └── statusline.sh
 ```
