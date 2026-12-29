@@ -162,9 +162,8 @@ return require("lazy").setup({
     "diogo464/hotreload.nvim",
     event = "VeryLazy",
     opts = {
-      -- 默认 nil 使用原生文件监听（macOS FSEvents）
-      -- 若个别 CLI 原子写入漏刷新，可改为 500（毫秒轮询兜底）
-      interval = nil,
+      -- 使用原生文件监听（macOS FSEvents）+ 500ms 轮询兜底，避免原子写入或 Insert 模式漏刷
+      interval = 500,
       silent = true,
     },
   },

@@ -53,9 +53,17 @@ vim.api.nvim_create_autocmd("FocusLost", {
 -- 切回 Neovim 或切换 buffer 时补检一次（覆盖不可见 buffer）
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
   group = agent_sync_group,
-  callback = function()
+  callback = function(ev)
     if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
       vim.cmd("silent! checktime")
+    end
+    if ev.event == "FocusGained" then
+      pcall(function()
+        local api = require("nvim-tree.api")
+        if api.tree.is_visible() then
+          api.tree.reload()
+        end
+      end)
     end
   end,
 })
